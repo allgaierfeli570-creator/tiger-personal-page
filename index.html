@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>虎哥 | 供应链降本增利顾问</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: #1a1a24;
+      --accent: #e8a838;
+      --accent-dim: rgba(232, 168, 56, 0.15);
+      --text-primary: #f0f0f5;
+      --text-secondary: #8888a0;
+      --text-muted: #55556a;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans SC', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+    }
+    nav .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 80px;
+      background: radial-gradient(ellipse at 50% 40%, rgba(232,168,56,0.06) 0%, transparent 65%);
+    }
+    .hero-content { max-width: 720px; }
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--accent);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 32px;
+      opacity: 0.8;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 52px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+    .hero h1 .highlight {
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 16px;
+      color: var(--text-secondary);
+      margin-bottom: 48px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0a0a0f;
+    }
+    .btn-primary:hover { background: #f0b848; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Section common */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 16px;
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    /* Identity cards */
+    .identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .identity-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      transition: border-color 0.3s, transform 0.3s;
+      cursor: default;
+    }
+    .identity-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-dim);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .card-desc {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      padding: 4px 10px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Timeline */
+    .timeline-section { background: var(--bg-secondary); }
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(232,168,56,0.1));
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 64px;
+      margin-bottom: 48px;
+    }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      width: 18px;
+      height: 18px;
+      background: var(--accent);
+      border-radius: 50%;
+      border: 3px solid var(--bg-secondary);
+    }
+    .timeline-year {
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .timeline-company {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .timeline-role {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .timeline-detail {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* Wins */
+    .wins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .win-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+    }
+    .win-metric {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .win-label {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .win-detail {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Contact */
+    .contact-section {
+      background: var(--bg-secondary);
+      text-align: center;
+    }
+    .contact-cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 48px;
+    }
+    .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text-primary);
+      transition: border-color 0.2s, transform 0.2s;
+      min-width: 200px;
+    }
+    .contact-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .contact-icon { font-size: 24px; }
+    .contact-info { text-align: left; }
+    .contact-name { font-size: 14px; font-weight: 600; }
+    .contact-value { font-size: 13px; color: var(--text-secondary); }
+
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 72px 20px; }
+      .hero { padding: 88px 20px 64px; }
+      .timeline::before { left: 16px; }
+      .timeline-item { padding-left: 52px; }
+      .timeline-dot { left: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">虎哥</div>
+    <ul class="nav-links">
+      <li><a href="#identity">我是谁</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#wins">战绩</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="top">
+  <div class="hero-content">
+    <div class="hero-badge">16年物流 · 仓配全链路</div>
+    <h1>仓储成本高、效率低、<br>大促爆仓——<br><span class="highlight">找对人，三件事一起解决</span></h1>
+    <p class="hero-sub">我是虎哥，16年物流老兵。从苏宁系统上线到良品铺子自动化，从菜鸟P7到云仓创业——帮你用更少的钱，把仓库管得明明白白。</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn btn-primary">找云仓合作 →</a>
+      <a href="#identity" class="btn btn-outline">了解更多</a>
+    </div>
+  </div>
+</section>
+
+<!-- Identity -->
+<section id="identity">
+  <div class="section-inner">
+    <div class="section-label">我是谁</div>
+    <h2 class="section-title">三个身份，一次说清</h2>
+    <p class="section-desc">不管你是客户、合伙人还是HR，只需要 30 秒就能判断我能帮你解决什么问题。</p>
+
+    <div class="identity-grid">
+      <div class="identity-card">
+        <div class="card-icon">📦</div>
+        <div class="card-title">云仓顾问</div>
+        <div class="card-desc">帮供应链中小商家解决仓储成本高、操作效率低、大促爆仓的问题。用数据说话，不套模板。</div>
+        <div class="card-tags">
+          <span class="tag">降本方案</span>
+          <span class="tag">仓配一体</span>
+          <span class="tag">大促保障</span>
+        </div>
+      </div>
+
+      <div class="identity-card">
+        <div class="card-icon">🏗️</div>
+        <div class="card-title">物流老兵</div>
+        <div class="card-desc">16年物流行业经验，苏宁 → 普洛格 → 菜鸟P7，华中区运营管理全链路都亲手干过。</div>
+        <div class="card-tags">
+          <span class="tag">WMS系统</span>
+          <span class="tag">自动化项目</span>
+          <span class="tag">团队管理</span>
+        </div>
+      </div>
+
+      <div class="identity-card">
+        <div class="card-icon">🤖</div>
+        <div class="card-title">AI玩家</div>
+        <div class="card-desc">用AI漫剧做电商种草工具，帮商家低成本获客。公众号「供应链小老板AI降本增利顾问」主理人。</div>
+        <div class="card-tags">
+          <span class="tag">AI漫剧</span>
+          <span class="tag">内容种草</span>
+          <span class="tag">公众号IP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section" id="experience">
+  <div class="section-inner">
+    <div class="section-label">经历</div>
+    <h2 class="section-title">16年，三家公司</h2>
+    <p class="section-desc">每一段都是实战，不是写在简历上好看的字。</p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2009 — 2013</div>
+        <div class="timeline-company">苏宁物流</div>
+        <div class="timeline-role">物流专员 → 副部长</div>
+        <div class="timeline-detail">入职两个月加入WMS系统全国推广项目组，从零学系统、参与流程编写，2009年11月杭州仓成功上线。之后参与多个地区配送中心系统上线，一年半内从专员升到副部长。武汉小件仓独立管业务，第一次带30+人团队，经受了每月18号大促压力洗礼。</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2013 — 2020</div>
+        <div class="timeline-company">普罗格集成科技</div>
+        <div class="timeline-role">咨询顾问 → 物流运营负责人</div>
+        <div class="timeline-detail">从项目实施起步，西安派昂医药自动化项目全程参与。转岗咨询顾问后高强度成长，在老板高压下连夜改方案、快速建立咨询能力。主导良品铺子"良品1号"自动化项目，与客户建立了深厚信任。2016年接管菜鸟物流运营业务，搭建财务预算体系，用一年半让菜鸟业务扭亏为盈。最多管理一两百人团队。</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2020 — 2024</div>
+        <div class="timeline-company">阿里巴巴·菜鸟</div>
+        <div class="timeline-role">资深P7 · 华中区运营负责人</div>
+        <div class="timeline-detail">入职杭州总部，从事流程优化和现场规划。三个月后接手全国淘特淘工厂运营管理，2021年起分管华中区（鄂湘豫赣川渝）。管理十几人团队，KPI导向，大促按部就班。后期兼管销售，了解市场端需求。2024年底因团队降本拿补偿离职。</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-year">2024 — 现在</div>
+        <div class="timeline-company">云仓创业 + 公众号IP</div>
+        <div class="timeline-role">一人多线程</div>
+        <div class="timeline-detail">离开大厂后不想再回打工状态，开始云仓创业探索。同时用AI漫剧做种草工具，运营公众号「供应链小老板AI降本增利顾问」，用AI能力服务中小商家降本增利。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wins -->
+<section id="wins">
+  <div class="section-inner">
+    <div class="section-label">战绩</div>
+    <h2 class="section-title">做过这些，能复制</h2>
+    <p class="section-desc">不是炫耀，是证明这套方法论经过验证。</p>
+
+    <div class="wins-grid">
+      <div class="win-card">
+        <div class="win-metric">良品1号</div>
+        <div class="win-label">良品铺子自动化项目</div>
+        <div class="win-detail">主导方案设计与落地，从需求沟通到系统上线全流程。与客户物流负责人建立长期信任，后续"良品2号"仍找我讨论方案。</div>
+      </div>
+      <div class="win-card">
+        <div class="win-metric">1.5年</div>
+        <div class="win-label">菜鸟业务扭亏为盈</div>
+        <div class="win-detail">接手时月亏损约180万，搭建数据复盘和预算体制，梳理运营流程，一年半实现盈亏平衡并持续盈利。</div>
+      </div>
+      <div class="win-card">
+        <div class="win-metric">5省区</div>
+        <div class="win-label">菜鸟华中区运营管理</div>
+        <div class="win-detail">分管湖北、湖南、河南、江西、川渝五省区仓配运营，团队十几人，KPI持续达标，大促零重大事故。</div>
+      </div>
+      <div class="win-card">
+        <div class="win-metric">80%+</div>
+        <div class="win-label">云仓降本空间</div>
+        <div class="win-detail">3C配件客户原有物流成本400万/年，方案报价63.6万/年，降本超80%，同时提升出库效率。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-label">联系</div>
+    <h2 class="section-title">找到我</h2>
+    <p class="section-desc">合作也好，聊聊也好，都行。</p>
+
+    <div class="contact-cards">
+      <a href="#" class="contact-card">
+        <div class="contact-icon">📨</div>
+        <div class="contact-info">
+          <div class="contact-name">公众号</div>
+          <div class="contact-value">供应链小老板AI<br>降本增利顾问</div>
+        </div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">💬</div>
+        <div class="contact-info">
+          <div class="contact-name">微信</div>
+          <div class="contact-value">私信留言</div>
+        </div>
+      </a>
+      <a href="#" class="contact-card">
+        <div class="contact-icon">🔵</div>
+        <div class="contact-info">
+          <div class="contact-name">飞书</div>
+          <div class="contact-value">直接加我</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>虎哥 · 16年物流人 · 云仓创业中</p>
+</footer>
+
+</body>
+</html>
